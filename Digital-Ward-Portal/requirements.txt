@@ -1,5 +1,0 @@
-Flask>=3.0,<4.0
-Werkzeug>=3.0
-# उत्पादन (सर्भर) मा चलाउन — Linux: gunicorn, Windows: waitress
-gunicorn>=21.2; platform_system != "Windows"
-waitress>=3.0; platform_system == "Windows"
