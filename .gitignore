@@ -1,0 +1,6 @@
+database/ward.db*
+database/secret.key
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+venv/
