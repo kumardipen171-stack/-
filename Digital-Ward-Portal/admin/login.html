@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>प्रशासन लग-इन — विष्णुपुर वडा कार्यालय</title>
+<link rel="icon" href="/images/emblem.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="login" id="login" style="display:grid">
+ <div class="lgw">
+  <div class="lgl">
+   <div class="emb" role="img" aria-label="नेपालको राष्ट्रिय चिह्न"></div>
+   <div class="gv">नेपाल सरकार</div>
+   <hr>
+   <h2>वडा कार्यालय प्रशासन प्रणाली</h2>
+   <div class="wl">मा तपाईंलाई स्वागत छ</div>
+   <div class="ws">विष्णुपुर गाउँपालिका, वडा नं. ७</div>
+   <div class="cp" role="link" tabindex="0" title="वेबसाइट खोल्नुहोस्" onclick="goSite()" onkeydown="if(event.key==='Enter')goSite()">© विष्णुपुर गाउँपालिका, वडा कार्यालय</div>
+  </div>
+  <div class="lgr">
+   <div id="vLogin">
+    <h3>लग-इन</h3>
+    <div class="field"><label>प्रयोगकर्ता नाम</label><input id="lu" autocomplete="username" placeholder="प्रयोगकर्ता नाम (User ID)"></div>
+    <div class="field"><label>पासवर्ड</label><input id="lp" type="password" autocomplete="current-password" placeholder="पासवर्ड"></div>
+    <div class="flink"><a role="button" style="cursor:pointer" onclick="fpView('forgot');return false">पासवर्ड भुल्नु भयो?</a></div>
+    <button class="btn lgb" onclick="doLogin()">लग-इन</button>
+    <div class="msg" id="lmsg"></div>
+   </div>
+   <div id="vSetup" style="display:none">
+    <h3>प्रारम्भिक प्रशासक खाता</h3>
+    <p class="lgn">यो प्रणालीमा अहिलेसम्म कुनै खाता छैन। पहिलो प्रशासक खाता यहीँ बनाउनुहोस्। (मोबाइल र इमेल पासवर्ड पुन: प्राप्तिका लागि चाहिन्छ।)</p>
+    <div class="field"><label>प्रयोगकर्ता नाम (User ID) *</label><input id="su" autocomplete="username" placeholder="a–z, 0–9, _ . -"></div>
+    <div class="field"><label>पूरा नाम</label><input id="sn" placeholder="पूरा नाम"></div>
+    <div class="field"><label>पद</label><input id="sp" placeholder="वडा सचिव"></div>
+    <div class="field"><label>मोबाइल नं. *</label><input id="sph" inputmode="tel" placeholder="९८XXXXXXXX"></div>
+    <div class="field"><label>इमेल *</label><input id="sem" type="email" placeholder="name@example.com"></div>
+    <div class="field"><label>पासवर्ड * (कम्तीमा ६ अक्षर)</label><input id="sw1" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>पासवर्ड पुन: लेख्नुहोस् *</label><input id="sw2" type="password" autocomplete="new-password"></div>
+    <button class="btn lgb" onclick="doSetup()">खाता बनाउनुहोस्</button>
+    <div class="msg" id="smsg"></div>
+   </div>
+   <div id="vForgot" style="display:none">
+    <h3>पासवर्ड पुन: प्राप्त गर्नुहोस्</h3>
+    <p class="lgn">आफ्नो प्रोफाइलमा दर्ता गरिएको मोबाइल नं. र इमेल राखेर पहिचान प्रमाणित गर्नुहोस्।</p>
+    <div class="field"><label>प्रयोगकर्ता नाम</label><input id="fu" autocomplete="username" placeholder="प्रयोगकर्ता नाम (User ID)"></div>
+    <div class="field"><label>दर्ता गरिएको मोबाइल नं.</label><input id="fph" inputmode="tel" placeholder="९८XXXXXXXX"></div>
+    <div class="field"><label>दर्ता गरिएको इमेल</label><input id="fem" type="email" placeholder="name@example.com"></div>
+    <button class="btn lgb" onclick="fpVerify()">प्रमाणित गर्नुहोस्</button>
+    <div class="blink"><a role="button" style="cursor:pointer" onclick="fpView('login');return false">← लग-इनमा फर्कनुहोस्</a></div>
+    <div class="msg" id="fmsg"></div>
+   </div>
+   <div id="vReset" style="display:none">
+    <h3>नयाँ पासवर्ड राख्नुहोस्</h3>
+    <p class="lgn">प्रमाणित भयो ✔ अब नयाँ पासवर्ड (कम्तीमा ६ अक्षर) राख्नुहोस्।</p>
+    <div class="field"><label>नयाँ पासवर्ड</label><input id="fn1" type="password" autocomplete="new-password" placeholder="नयाँ पासवर्ड"></div>
+    <div class="field"><label>पासवर्ड पुन: लेख्नुहोस्</label><input id="fn2" type="password" autocomplete="new-password" placeholder="पासवर्ड पुन: लेख्नुहोस्"></div>
+    <button class="btn lgb" onclick="fpSave()">पासवर्ड परिवर्तन गर्नुहोस्</button>
+    <div class="blink"><a role="button" style="cursor:pointer" onclick="fpView('login');return false">रद्द गर्नुहोस्</a></div>
+    <div class="msg" id="rmsg"></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="/js/store.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
